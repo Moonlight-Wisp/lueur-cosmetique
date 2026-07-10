@@ -1,0 +1,213 @@
+---
+// En-tête transparent qui se teinte au défilement (voir Layout : [data-header]).
+// Menu mobile : bouton burger + panneau déroulant (script en fin de composant).
+const links = [
+  { label: "Rituel", href: "#rituel" },
+  { label: "Produits", href: "#produits" },
+  { label: "Ingrédients", href: "#ingredients" },
+  { label: "Avis", href: "#avis" },
+];
+---
+
+<header class="nav" data-header>
+  <div class="container nav__inner">
+    <a href="/" class="nav__logo">Lueur</a>
+
+    <nav class="nav__links" aria-label="Navigation principale">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+
+    <div class="nav__actions">
+      <button class="nav__cart" type="button" data-cart-open aria-label="Ouvrir le panier">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M6 2 3 6v13a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1V6l-3-4Z" />
+          <path d="M3 6h18" />
+          <path d="M16 10a4 4 0 0 1-8 0" />
+        </svg>
+        <span class="nav__cart-count" data-cart-count hidden>0</span>
+      </button>
+
+      <a href="#produits" class="btn btn--primary nav__cta">Découvrir</a>
+
+      <button class="nav__burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" data-burger>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="nav__panel" data-panel hidden>
+    {links.map((l) => <a href={l.href} data-panel-link>{l.label}</a>)}
+    <a href="#produits" class="btn btn--primary" data-panel-link>Découvrir les soins</a>
+  </div>
+</header>
+
+<script>
+  const burger = document.querySelector("[data-burger]");
+  const panel = document.querySelector("[data-panel]");
+  if (burger && panel) {
+    const setOpen = (open: boolean) => {
+      panel.toggleAttribute("hidden", !open);
+      burger.setAttribute("aria-expanded", String(open));
+      burger.classList.toggle("is-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+    burger.addEventListener("click", () =>
+      setOpen(burger.getAttribute("aria-expanded") !== "true")
+    );
+    panel.querySelectorAll("[data-panel-link]").forEach((a) =>
+      a.addEventListener("click", () => setOpen(false))
+    );
+  }
+</script>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 50;
+    transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease), backdrop-filter 0.4s;
+  }
+  .nav.is-scrolled {
+    background: color-mix(in srgb, var(--cream) 82%, transparent);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--line);
+  }
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 76px;
+  }
+  .nav__logo {
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .nav__links {
+    display: none;
+    gap: 2.2rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+  }
+  .nav__links a {
+    color: var(--ink-soft);
+    transition: color 0.25s;
+  }
+  .nav__links a:hover {
+    color: var(--ink);
+  }
+  .nav__cta {
+    padding: 0.6rem 1.3rem;
+    font-size: 0.9rem;
+  }
+  .nav__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .nav__cart {
+    position: relative;
+    display: inline-flex;
+    padding: 7px;
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 9px;
+    transition: background 0.2s;
+  }
+  .nav__cart:hover {
+    background: var(--cream-soft);
+  }
+  .nav__cart-count {
+    position: absolute;
+    top: -1px;
+    right: -1px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--sage-deep);
+    color: var(--cream);
+    font-size: 0.66rem;
+    font-weight: 700;
+    border-radius: 999px;
+  }
+
+  /* Burger (mobile) */
+  .nav__burger {
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  .nav__burger span {
+    display: block;
+    height: 2px;
+    width: 24px;
+    background: var(--ink);
+    border-radius: 2px;
+    transition: transform 0.3s var(--ease), opacity 0.3s;
+  }
+  .nav__burger.is-open span:first-child {
+    transform: translateY(3.5px) rotate(45deg);
+  }
+  .nav__burger.is-open span:last-child {
+    transform: translateY(-3.5px) rotate(-45deg);
+  }
+
+  .nav__panel {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 14px 24px 28px;
+    background: var(--cream);
+    border-top: 1px solid var(--line);
+    box-shadow: 0 20px 30px rgba(27, 34, 32, 0.08);
+  }
+  /* L'attribut [hidden] doit l'emporter sur display:flex (sinon menu toujours ouvert) */
+  .nav__panel[hidden] {
+    display: none;
+  }
+  .nav__panel a {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    padding: 12px 0;
+    color: var(--ink);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav__panel .btn {
+    justify-content: center;
+    margin-top: 14px;
+    border-bottom: none;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+  }
+
+  @media (min-width: 860px) {
+    .nav__links {
+      display: flex;
+    }
+    .nav__burger,
+    .nav__panel {
+      display: none;
+    }
+  }
+  @media (max-width: 859px) {
+    .nav__cta {
+      display: none;
+    }
+  }
+</style>

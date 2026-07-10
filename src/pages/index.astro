@@ -1,0 +1,795 @@
+---
+import { Image } from "astro:assets";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import heroImg from "../assets/img/hero-lifestyle.webp";
+import macroImg from "../assets/img/serum-macro.webp";
+import trioImg from "../assets/img/trio.webp";
+import serumImg from "../assets/img/serum-eclat.webp";
+import cremeImg from "../assets/img/creme-source.webp";
+import huileImg from "../assets/img/huile-nuit.webp";
+
+// Marque fictive — aucune donnée réelle, contenu de démonstration.
+const values = [
+  "Formules courtes",
+  "Sans parfum de synthèse",
+  "Testé dermatologiquement",
+  "Ingrédients botaniques",
+  "Vegan & non testé sur animaux",
+  "Fabriqué en petits lots",
+];
+
+const rituel = [
+  { n: "01", t: "Nettoyer", d: "Un gel doux qui débarrasse la peau sans la dessécher, matin et soir." },
+  { n: "02", t: "Traiter", d: "Un sérum concentré en actifs botaniques, ciblé selon votre besoin." },
+  { n: "03", t: "Hydrater", d: "Une crème légère qui scelle l'hydratation et révèle l'éclat." },
+];
+
+const produits = [
+  { name: "Sérum Éclat", desc: "Vitamine C stabilisée & camélia", price: "38 €", img: serumImg, accent: "var(--butter)" },
+  { name: "Crème Source", desc: "Acide hyaluronique & aloé", price: "34 €", img: cremeImg, accent: "var(--sage)" },
+  { name: "Huile Nuit", desc: "Rose musquée & bakuchiol", price: "42 €", img: huileImg, accent: "var(--lilac)" },
+];
+
+const avis = [
+  { q: "Ma peau n'a jamais été aussi douce. Trois produits, zéro superflu — exactement ce que je cherchais.", a: "Aïcha B.", r: "Peau sensible" },
+  { q: "Le sérum a changé mon teint en trois semaines. Et l'odeur naturelle est un vrai plaisir.", a: "Léa M.", r: "Peau mixte" },
+  { q: "Enfin une marque honnête sur ses formules. Texture parfaite, résultat visible.", a: "Sofia R.", r: "Peau mature" },
+];
+
+const stats = [
+  { n: "92%", l: "constatent une peau plus souple dès la 4ᵉ semaine" },
+  { n: "3", l: "actifs par formule, en moyenne — rien de superflu" },
+  { n: "0", l: "parfum de synthèse, silicone ni colorant" },
+];
+
+const faq = [
+  { q: "Vos soins conviennent-ils aux peaux sensibles ?", r: "Oui. Nos formules sont courtes, sans parfum de synthèse ni alcool desséchant, et pensées pour être bien tolérées. En cas de doute, commencez par la Crème Source." },
+  { q: "Êtes-vous une marque vegan et non testée sur les animaux ?", r: "Absolument. Aucun ingrédient d'origine animale, aucun test sur les animaux, à aucune étape de la fabrication." },
+  { q: "En combien de temps voit-on des résultats ?", r: "La peau est mieux hydratée dès les premiers jours. Pour l'éclat et le grain de peau, comptez trois à quatre semaines d'usage matin et soir." },
+  { q: "Comment conserver mes produits ?", r: "Nos flacons protègent la formule de l'air et de la lumière. Utilisez chaque soin de préférence dans les six mois suivant l'ouverture." },
+];
+---
+
+<Layout>
+  <Nav />
+
+  <main id="top">
+    <!-- ══════════════ HERO ══════════════ -->
+    <section class="hero">
+      <div class="container hero__grid">
+        <div class="hero__text">
+          <span class="eyebrow" data-reveal>Soin naturel · Cosmétique botanique</span>
+          <h1 data-reveal style="--reveal-delay:.08s">
+            Révélez l'éclat<br />qui sommeille<br /><em>en votre peau.</em>
+          </h1>
+          <p class="hero__lead" data-reveal style="--reveal-delay:.16s">
+            Trois soins essentiels, des formules courtes et une efficacité prouvée.
+            Lueur, c'est la beauté sans compromis — ni sur la nature, ni sur les résultats.
+          </p>
+          <div class="hero__actions" data-reveal style="--reveal-delay:.24s">
+            <a href="#produits" class="btn btn--primary">Découvrir les soins</a>
+            <a href="#rituel" class="btn btn--ghost">Notre rituel</a>
+          </div>
+          <div class="hero__trust" data-reveal style="--reveal-delay:.32s">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <span>4,9/5 — plus de 2 000 avis vérifiés<sup>*</sup></span>
+          </div>
+        </div>
+
+        <div class="hero__media" data-reveal style="--reveal-delay:.15s">
+          <div class="hero__blob" aria-hidden="true"></div>
+          <Image src={heroImg} alt="Application d'un soin visage Lueur" class="hero__img" widths={[400, 700, 1000]} sizes="(max-width: 760px) 90vw, 520px" loading="eager" />
+          <div class="hero__badge" aria-hidden="true">
+            <span>100%</span>
+            <small>d'origine naturelle</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ MARQUEE ══════════════ -->
+    <div class="valuebar marquee" aria-label="Nos engagements">
+      <div class="marquee__track">
+        {[...values, ...values].map((v) => (
+          <span class="valuebar__item">✦ {v}</span>
+        ))}
+      </div>
+    </div>
+
+    <!-- ══════════════ RITUEL ══════════════ -->
+    <section class="section" id="rituel">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Le rituel Lueur</span>
+          <h2>Trois gestes,<br />un teint transformé.</h2>
+          <p>La beauté n'a pas besoin d'être compliquée. Notre routine tient en trois soins pensés pour agir ensemble.</p>
+        </div>
+        <div class="steps">
+          {rituel.map((s, i) => (
+            <article class="step" data-reveal style={`--reveal-delay:${i * 0.1}s`}>
+              <span class="step__n">{s.n}</span>
+              <h3>{s.t}</h3>
+              <p>{s.d}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ PRODUITS ══════════════ -->
+    <section class="section products" id="produits">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">La collection</span>
+          <h2>L'essentiel, <em>sublimé.</em></h2>
+          <p>Chaque soin est formulé avec moins de quinze ingrédients, tous choisis pour leur utilité.</p>
+        </div>
+        <div class="products__hero" data-reveal>
+          <Image
+            src={trioImg}
+            alt="La collection complète des soins Lueur — sérum, crème et huile"
+            class="products__hero-img"
+            widths={[600, 1000, 1400]}
+            sizes="(max-width: 1200px) 100vw, 1152px"
+          />
+        </div>
+        <div class="products__grid">
+          {produits.map((p, i) => (
+            <article class="product" data-reveal style={`--reveal-delay:${i * 0.09}s`}>
+              <div class="product__visual">
+                <Image
+                  src={p.img}
+                  alt={`Soin ${p.name} de Lueur`}
+                  class="product__img"
+                  widths={[300, 520]}
+                  sizes="(max-width: 720px) 90vw, 360px"
+                />
+              </div>
+              <div class="product__body">
+                <span class="product__accent" style={`background:${p.accent}`} aria-hidden="true"></span>
+                <div class="product__row">
+                  <h3>{p.name}</h3>
+                  <span class="product__price">{p.price}</span>
+                </div>
+                <p>{p.desc}</p>
+                <button
+                  class="btn btn--ghost product__btn"
+                  type="button"
+                  data-add
+                  data-id={p.name}
+                  data-name={p.name}
+                  data-price={parseInt(p.price)}
+                >
+                  Ajouter au panier
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ INGREDIENTS ══════════════ -->
+    <section class="section ingredients" id="ingredients">
+      <div class="container ingredients__grid">
+        <div class="ingredients__media" data-reveal>
+          <Image src={macroImg} alt="Gros plan sur le flacon gravé Lueur" class="ingredients__img" widths={[400, 700]} sizes="(max-width: 860px) 90vw, 480px" />
+        </div>
+        <div class="ingredients__text" data-reveal style="--reveal-delay:.1s">
+          <span class="eyebrow">La nature, d'abord</span>
+          <h2>Des actifs qui ont fait leurs preuves.</h2>
+          <p>Nous ne suivons pas les modes. Chaque ingrédient entre dans nos formules pour une raison précise, à une concentration qui agit.</p>
+          <ul class="ingredients__list">
+            <li><strong>Camélia</strong> — antioxydant, protège l'éclat.</li>
+            <li><strong>Acide hyaluronique</strong> — repulpe et retient l'eau.</li>
+            <li><strong>Bakuchiol</strong> — l'alternative douce au rétinol.</li>
+            <li><strong>Aloé vera</strong> — apaise et régénère.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ RÉSULTATS ══════════════ -->
+    <section class="section stats">
+      <div class="container">
+        <div class="section__head stats__head" data-reveal>
+          <span class="eyebrow">Les résultats</span>
+          <h2>Des chiffres, pas des promesses.</h2>
+        </div>
+        <div class="stats__grid">
+          {stats.map((s, i) => (
+            <div class="stat" data-reveal style={`--reveal-delay:${i * 0.1}s`}>
+              <span class="stat__n">{s.n}</span>
+              <p>{s.l}</p>
+            </div>
+          ))}
+        </div>
+        <small class="stats__note">*Données de démonstration, à titre illustratif.</small>
+      </div>
+    </section>
+
+    <!-- ══════════════ CITATION ══════════════ -->
+    <section class="quote">
+      <div class="container">
+        <p data-reveal>«&nbsp;La plus belle peau est celle qu'on respecte.&nbsp;»</p>
+        <span class="quote__by" data-reveal style="--reveal-delay:.1s">— La maison Lueur</span>
+      </div>
+    </section>
+
+    <!-- ══════════════ AVIS ══════════════ -->
+    <section class="section" id="avis">
+      <div class="container">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Elles ont adopté Lueur</span>
+          <h2>La preuve par la peau.</h2>
+        </div>
+        <div class="avis__grid">
+          {avis.map((t, i) => (
+            <figure class="avis" data-reveal style={`--reveal-delay:${i * 0.09}s`}>
+              <div class="avis__stars" aria-hidden="true">★★★★★</div>
+              <blockquote>{t.q}</blockquote>
+              <figcaption><strong>{t.a}</strong> · {t.r}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ FAQ ══════════════ -->
+    <section class="section faq" id="faq">
+      <div class="container faq__wrap">
+        <div class="section__head" data-reveal>
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Tout savoir<br />avant de commencer.</h2>
+        </div>
+        <div class="faq__list">
+          {faq.map((f, i) => (
+            <details class="faq__item" data-reveal style={`--reveal-delay:${i * 0.05}s`}>
+              <summary>
+                <span>{f.q}</span>
+                <span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>{f.r}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ NEWSLETTER / CTA ══════════════ -->
+    <section class="cta">
+      <div class="container cta__inner" data-reveal>
+        <h2>Rejoignez le rituel.</h2>
+        <p>-10 % sur votre première commande et nos conseils soin, une fois par mois. Sans spam, promis.</p>
+        <form class="cta__form" onsubmit="return false">
+          <input type="email" placeholder="Votre adresse e-mail" aria-label="Adresse e-mail" required />
+          <button class="btn btn--primary" type="submit">Je m'inscris</button>
+        </form>
+        <small>*Contenu de démonstration — aucune commande réelle n'est traitée.</small>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  em {
+    font-style: italic;
+    color: var(--sage-deep);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero {
+    padding-top: 120px;
+    padding-bottom: 40px;
+  }
+  .hero__grid {
+    display: grid;
+    gap: 40px;
+    align-items: center;
+  }
+  .hero__text h1 {
+    font-size: clamp(2.8rem, 6vw, 4.6rem);
+    margin: 18px 0 22px;
+  }
+  .hero__lead {
+    max-width: 440px;
+    color: var(--ink-soft);
+    font-size: 1.08rem;
+  }
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 30px 0 26px;
+  }
+  .hero__trust {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  .stars,
+  .avis__stars {
+    color: #e0a63d;
+    letter-spacing: 2px;
+  }
+  .hero__media {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+  .hero__blob {
+    position: absolute;
+    inset: -6% 8% 4% 6%;
+    background: radial-gradient(circle at 30% 30%, var(--blush-soft), transparent 62%),
+      radial-gradient(circle at 74% 72%, #e7eaf8, transparent 60%);
+    border-radius: 46% 54% 58% 42% / 52% 44% 56% 48%;
+    filter: blur(6px);
+    z-index: 0;
+  }
+  .hero__img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    height: auto;
+    border-radius: 200px 200px 24px 24px;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+    box-shadow: 0 30px 60px rgba(38, 36, 31, 0.16);
+  }
+  .hero__badge {
+    position: absolute;
+    right: 4%;
+    bottom: 8%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 108px;
+    height: 108px;
+    background: var(--cream);
+    border-radius: 50%;
+    box-shadow: 0 14px 30px rgba(38, 36, 31, 0.16);
+    text-align: center;
+  }
+  .hero__badge span {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--sage-deep);
+  }
+  .hero__badge small {
+    font-size: 0.62rem;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+    padding: 0 12px;
+    line-height: 1.3;
+  }
+  @media (min-width: 860px) {
+    .hero__grid {
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 56px;
+    }
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .valuebar {
+    background: var(--sage-deep);
+    color: var(--cream);
+    padding: 16px 0;
+  }
+  .valuebar__item {
+    font-size: 0.92rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    opacity: 0.92;
+  }
+
+  /* ---------- SECTION HEAD ---------- */
+  .section__head {
+    max-width: 620px;
+    margin-bottom: 56px;
+  }
+  .section__head h2 {
+    font-size: clamp(2.1rem, 4.5vw, 3.3rem);
+    margin: 14px 0 16px;
+  }
+  .section__head p {
+    color: var(--ink-soft);
+  }
+
+  /* ---------- STEPS ---------- */
+  .steps {
+    display: grid;
+    gap: 24px;
+  }
+  .step {
+    padding: 34px 30px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 44px rgba(38, 36, 31, 0.08);
+  }
+  .step__n {
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--sage-deep);
+  }
+  .step h3 {
+    font-size: 1.5rem;
+    margin: 10px 0 8px;
+  }
+  .step p {
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  @media (min-width: 760px) {
+    .steps {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- PRODUITS ---------- */
+  .products {
+    background: var(--cream-soft);
+  }
+  .products__hero {
+    margin-bottom: 40px;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .products__hero-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+  .products__grid {
+    display: grid;
+    gap: 28px;
+  }
+  .product {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .product:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 28px 50px rgba(38, 36, 31, 0.12);
+  }
+  .product__visual {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: var(--cream-soft);
+  }
+  .product__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s var(--ease);
+  }
+  .product:hover .product__img {
+    transform: scale(1.05);
+  }
+  .product__body {
+    padding: 26px 26px 30px;
+  }
+  .product__accent {
+    display: block;
+    width: 34px;
+    height: 3px;
+    border-radius: 2px;
+    margin-bottom: 14px;
+  }
+  .product__row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .product__row h3 {
+    font-size: 1.4rem;
+  }
+  .product__price {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--sage-deep);
+  }
+  .product__body p {
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+    margin: 6px 0 20px;
+  }
+  .product__btn {
+    width: 100%;
+    justify-content: center;
+  }
+  @media (min-width: 720px) {
+    .products__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- INGREDIENTS ---------- */
+  .ingredients__grid {
+    display: grid;
+    gap: 44px;
+    align-items: center;
+  }
+  .ingredients__media {
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+  }
+  .ingredients__img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 50%;
+    border-radius: var(--radius-lg);
+    transition: transform 0.9s var(--ease);
+  }
+  .ingredients__media:hover .ingredients__img {
+    transform: scale(1.04);
+  }
+  .ingredients__text h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+    margin: 14px 0 16px;
+  }
+  .ingredients__text > p {
+    color: var(--ink-soft);
+    max-width: 460px;
+  }
+  .ingredients__list {
+    list-style: none;
+    margin-top: 26px;
+    display: grid;
+    gap: 14px;
+  }
+  .ingredients__list li {
+    position: relative;
+    padding-left: 26px;
+    color: var(--ink-soft);
+  }
+  .ingredients__list strong {
+    color: var(--ink);
+  }
+  .ingredients__list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.6em;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--sage);
+  }
+  @media (min-width: 860px) {
+    .ingredients__grid {
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 64px;
+    }
+  }
+
+  /* ---------- RÉSULTATS ---------- */
+  .stats {
+    background: var(--cream-soft);
+  }
+  .stats__head {
+    text-align: center;
+    margin-inline: auto;
+    margin-bottom: 48px;
+  }
+  .stats__grid {
+    display: grid;
+    gap: 40px;
+  }
+  .stat {
+    text-align: center;
+  }
+  .stat__n {
+    display: block;
+    font-family: var(--font-display);
+    font-size: clamp(3.2rem, 8vw, 5rem);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sage-deep);
+  }
+  .stat p {
+    margin: 12px auto 0;
+    max-width: 240px;
+    color: var(--ink-soft);
+    font-size: 0.98rem;
+  }
+  .stats__note {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+  }
+  @media (min-width: 760px) {
+    .stats__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- FAQ ---------- */
+  .faq__wrap {
+    display: grid;
+    gap: 36px;
+  }
+  .faq__list {
+    border-top: 1px solid var(--line);
+  }
+  .faq__item {
+    border-bottom: 1px solid var(--line);
+  }
+  .faq__item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 22px 0;
+    font-family: var(--font-display);
+    font-size: 1.35rem;
+    color: var(--ink);
+  }
+  .faq__item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq__icon {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+  }
+  .faq__icon::before,
+  .faq__icon::after {
+    content: "";
+    position: absolute;
+    background: var(--sage-deep);
+    transition: transform 0.3s var(--ease);
+  }
+  .faq__icon::before {
+    top: 7px;
+    left: 0;
+    width: 16px;
+    height: 2px;
+  }
+  .faq__icon::after {
+    top: 0;
+    left: 7px;
+    width: 2px;
+    height: 16px;
+  }
+  .faq__item[open] .faq__icon::after {
+    transform: scaleY(0);
+  }
+  .faq__item p {
+    color: var(--ink-soft);
+    padding: 0 0 24px;
+    max-width: 620px;
+  }
+  @media (min-width: 860px) {
+    .faq__wrap {
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .faq__wrap .section__head {
+      position: sticky;
+      top: 108px;
+      margin-bottom: 0;
+    }
+  }
+
+  /* ---------- CITATION ---------- */
+  .quote {
+    background: var(--sage-deep);
+    color: var(--cream);
+    text-align: center;
+    padding-block: clamp(64px, 9vw, 110px);
+  }
+  .quote p {
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 4vw, 3rem);
+    line-height: 1.2;
+    max-width: 780px;
+    margin-inline: auto;
+  }
+  .quote__by {
+    display: inline-block;
+    margin-top: 20px;
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+    opacity: 0.9;
+  }
+
+  /* ---------- AVIS ---------- */
+  .avis__grid {
+    display: grid;
+    gap: 24px;
+  }
+  .avis {
+    padding: 32px 30px;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+  }
+  .avis blockquote {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    line-height: 1.45;
+    margin: 14px 0 20px;
+  }
+  .avis figcaption {
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+  @media (min-width: 760px) {
+    .avis__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    padding-block: clamp(72px, 10vw, 130px);
+  }
+  .cta__inner {
+    max-width: 620px;
+    margin-inline: auto;
+    text-align: center;
+  }
+  .cta__inner h2 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+  }
+  .cta__inner > p {
+    color: var(--ink-soft);
+    margin: 14px auto 28px;
+    max-width: 440px;
+  }
+  .cta__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+  .cta__form input {
+    flex: 1 1 260px;
+    padding: 0.95rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--white);
+    font: inherit;
+    color: var(--ink);
+  }
+  .cta__form input:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 1px;
+  }
+  .cta small {
+    color: var(--ink-soft);
+    font-size: 0.78rem;
+  }
+</style>

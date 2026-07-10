@@ -1,0 +1,136 @@
+---
+// Pied de page + crédit auteur (Michael Kodji · MK).
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <span class="footer__logo">Lueur</span>
+        <p>Soin naturel & cosmétique botanique. Formules courtes, gestes simples, éclat durable.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4>Boutique</h4>
+          <a href="#produits">Nos soins</a>
+          <a href="#rituel">Le rituel</a>
+          <a href="#ingredients">Ingrédients</a>
+        </div>
+        <div>
+          <h4>Maison</h4>
+          <a href="#avis">Avis</a>
+          <a href="#">Notre histoire</a>
+          <a href="#">Journal</a>
+        </div>
+        <div>
+          <h4>Aide</h4>
+          <a href="#">Contact</a>
+          <a href="#">Livraison</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© {year} Lueur — Marque fictive présentée à titre de démonstration.</p>
+      <p class="footer__credit">
+        Conçu & développé par <a href="https://michaelkodji.com" target="_blank" rel="noopener">Michael&nbsp;Kodji</a>
+        <span class="footer__mk" aria-hidden="true">MK</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: var(--ink);
+    color: color-mix(in srgb, var(--cream) 78%, transparent);
+    padding-block: 72px 40px;
+  }
+  .footer__top {
+    display: grid;
+    gap: 48px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(250, 246, 239, 0.14);
+  }
+  .footer__brand {
+    max-width: 340px;
+  }
+  .footer__logo {
+    font-family: var(--font-display);
+    font-size: 1.9rem;
+    color: var(--cream);
+    display: block;
+    margin-bottom: 14px;
+  }
+  .footer__brand p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+  .footer__cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .footer__cols h4 {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--cream);
+    margin-bottom: 16px;
+    font-weight: 600;
+  }
+  .footer__cols a {
+    display: block;
+    font-size: 0.92rem;
+    padding: 5px 0;
+    color: color-mix(in srgb, var(--cream) 70%, transparent);
+    transition: color 0.25s;
+  }
+  .footer__cols a:hover {
+    color: var(--butter);
+  }
+  .footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 32px;
+    font-size: 0.85rem;
+  }
+  .footer__credit {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .footer__credit a {
+    color: var(--cream);
+    border-bottom: 1px solid var(--blush);
+    transition: color 0.25s;
+  }
+  .footer__credit a:hover {
+    color: var(--blush);
+  }
+  .footer__mk {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--sage) 0%, var(--sage-deep) 100%);
+    color: var(--cream);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  @media (min-width: 760px) {
+    .footer__top {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

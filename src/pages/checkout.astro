@@ -1,0 +1,320 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+---
+
+<Layout title="Commande — Lueur" description="Finalisez votre commande Lueur.">
+  <Nav />
+
+  <main class="checkout">
+    <div class="container">
+      <a href="/" class="checkout__back">← Retour à la boutique</a>
+      <h1 class="checkout__title">Finaliser ma commande</h1>
+
+      <!-- Panier vide -->
+      <div class="checkout__empty" data-checkout-empty hidden>
+        <p>Votre panier est vide.</p>
+        <a href="/#produits" class="btn btn--primary">Voir les soins</a>
+      </div>
+
+      <!-- Tunnel de commande -->
+      <div class="checkout__grid" data-checkout-grid hidden>
+        <form class="checkout__form" data-checkout-form novalidate>
+          <fieldset>
+            <legend>Contact</legend>
+            <label>E-mail<input type="email" name="email" placeholder="vous@exemple.com" required /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Livraison</legend>
+            <div class="checkout__two">
+              <label>Prénom<input type="text" name="prenom" required /></label>
+              <label>Nom<input type="text" name="nom" required /></label>
+            </div>
+            <label>Adresse<input type="text" name="adresse" required /></label>
+            <div class="checkout__two">
+              <label>Code postal<input type="text" name="cp" inputmode="numeric" required /></label>
+              <label>Ville<input type="text" name="ville" required /></label>
+            </div>
+            <label>Pays<input type="text" name="pays" value="Côte d'Ivoire" required /></label>
+          </fieldset>
+
+          <fieldset>
+            <legend>Paiement <span class="checkout__demo-tag">démonstration</span></legend>
+            <label>Numéro de carte<input type="text" name="carte" inputmode="numeric" placeholder="0000 0000 0000 0000" autocomplete="off" /></label>
+            <div class="checkout__two">
+              <label>Expiration<input type="text" name="exp" placeholder="MM/AA" autocomplete="off" /></label>
+              <label>CVC<input type="text" name="cvc" inputmode="numeric" placeholder="123" autocomplete="off" /></label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn--primary checkout__pay" type="submit">
+            Payer <span data-pay-total></span>
+          </button>
+          <p class="checkout__note">
+            Ceci est une <strong>démonstration</strong> : aucun paiement n'est effectué et aucune donnée n'est envoyée ni enregistrée.
+          </p>
+        </form>
+
+        <aside class="checkout__summary">
+          <h2>Votre commande</h2>
+          <div class="checkout__items" data-summary-items></div>
+          <div class="checkout__line"><span>Sous-total</span><span data-summary-subtotal></span></div>
+          <div class="checkout__line"><span>Livraison</span><span>Offerte</span></div>
+          <div class="checkout__line checkout__line--total"><span>Total</span><span data-summary-total></span></div>
+        </aside>
+      </div>
+
+      <!-- Confirmation -->
+      <div class="checkout__confirm" data-checkout-confirm hidden>
+        <div class="checkout__check" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12l5 5L20 6" />
+          </svg>
+        </div>
+        <h2>Merci pour votre commande&nbsp;!</h2>
+        <p>Votre commande <strong data-order-id></strong> est confirmée. Un e-mail de suivi vient de vous être envoyé.</p>
+        <a href="/" class="btn btn--primary">Retour à la boutique</a>
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .checkout {
+    padding-top: 120px;
+    padding-bottom: 80px;
+  }
+  .checkout__back {
+    display: inline-block;
+    margin-bottom: 22px;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+    transition: color 0.2s;
+  }
+  .checkout__back:hover {
+    color: var(--ink);
+  }
+  .checkout__title {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin-bottom: 40px;
+  }
+
+  .checkout__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 40px 0;
+    color: var(--ink-soft);
+    font-size: 1.1rem;
+  }
+
+  .checkout__grid {
+    display: grid;
+    gap: 40px;
+    align-items: start;
+  }
+
+  .checkout__form fieldset {
+    border: none;
+    padding: 0 0 26px;
+    margin-bottom: 26px;
+    border-bottom: 1px solid var(--line);
+  }
+  .checkout__form legend {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-bottom: 16px;
+  }
+  .checkout__demo-tag {
+    font-family: var(--font-sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sage-deep);
+    background: color-mix(in srgb, var(--sage) 16%, transparent);
+    padding: 3px 8px;
+    border-radius: 999px;
+    vertical-align: middle;
+  }
+  .checkout__form label {
+    display: block;
+    margin-bottom: 14px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+  .checkout__form input {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--white);
+    font: inherit;
+    font-weight: 400;
+    color: var(--ink);
+  }
+  .checkout__form input:focus-visible {
+    outline: 2px solid var(--sage);
+    outline-offset: 1px;
+  }
+  .checkout__two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .checkout__pay {
+    width: 100%;
+    justify-content: center;
+    margin-top: 4px;
+  }
+  .checkout__note {
+    margin-top: 14px;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+  }
+
+  .checkout__summary {
+    background: var(--cream-soft);
+    border-radius: var(--radius-lg);
+    padding: 28px 26px;
+  }
+  .checkout__summary h2 {
+    font-size: 1.5rem;
+    margin-bottom: 18px;
+  }
+  .checkout__items {
+    margin-bottom: 18px;
+  }
+  .checkout__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.95rem;
+  }
+  .checkout__item span:first-child {
+    color: var(--ink);
+  }
+  .checkout__item span:last-child {
+    color: var(--sage-deep);
+    white-space: nowrap;
+  }
+  .checkout__line {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+  }
+  .checkout__line--total {
+    margin-top: 6px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    color: var(--ink);
+  }
+
+  .checkout__confirm {
+    max-width: 520px;
+    margin: 20px auto 40px;
+    text-align: center;
+  }
+  .checkout__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    margin-bottom: 22px;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--sage) 18%, transparent);
+    color: var(--sage-deep);
+  }
+  .checkout__confirm h2 {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  .checkout__confirm p {
+    color: var(--ink-soft);
+    margin-bottom: 26px;
+  }
+
+  @media (min-width: 880px) {
+    .checkout__grid {
+      grid-template-columns: 1.3fr 0.9fr;
+      gap: 56px;
+    }
+    .checkout__summary {
+      position: sticky;
+      top: 100px;
+    }
+  }
+</style>
+
+<script>
+  import { getCart, cartTotal, formatEuro, clearCart } from "../scripts/cart";
+
+  const emptyEl = document.querySelector("[data-checkout-empty]") as HTMLElement | null;
+  const gridEl = document.querySelector("[data-checkout-grid]") as HTMLElement | null;
+  const confirmEl = document.querySelector("[data-checkout-confirm]") as HTMLElement | null;
+  const itemsEl = document.querySelector("[data-summary-items]");
+  const subtotalEl = document.querySelector("[data-summary-subtotal]");
+  const totalEl = document.querySelector("[data-summary-total]");
+  const payTotalEl = document.querySelector("[data-pay-total]");
+  const form = document.querySelector("[data-checkout-form]") as HTMLFormElement | null;
+
+  function render() {
+    const items = getCart();
+    if (!emptyEl || !gridEl) return;
+
+    if (items.length === 0) {
+      emptyEl.hidden = false;
+      gridEl.hidden = true;
+      return;
+    }
+    emptyEl.hidden = true;
+    gridEl.hidden = false;
+
+    const total = formatEuro(cartTotal());
+    if (itemsEl) {
+      itemsEl.innerHTML = items
+        .map(
+          (i) => `<div class="checkout__item"><span>${i.name} × ${i.qty}</span><span>${formatEuro(
+            i.price * i.qty
+          )}</span></div>`
+        )
+        .join("");
+    }
+    if (subtotalEl) subtotalEl.textContent = total;
+    if (totalEl) totalEl.textContent = total;
+    if (payTotalEl) payTotalEl.textContent = total;
+  }
+
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+
+    const orderId = "LUEUR-" + Math.floor(100000 + Math.random() * 900000);
+    const idEl = document.querySelector("[data-order-id]");
+    if (idEl) idEl.textContent = orderId;
+
+    clearCart();
+    if (gridEl) gridEl.hidden = true;
+    if (emptyEl) emptyEl.hidden = true;
+    if (confirmEl) confirmEl.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  window.addEventListener("lueur:cart", render);
+  render();
+</script>

@@ -1,0 +1,328 @@
+---
+// Tiroir panier global (glisse depuis la droite). Inclus dans le Layout, donc
+// présent sur toutes les pages. Toute la logique vit dans le script en bas.
+---
+
+<div class="cart-backdrop" data-cart-backdrop hidden></div>
+
+<aside class="cart" data-cart-drawer aria-label="Votre panier" aria-hidden="true">
+  <header class="cart__head">
+    <h2>Votre panier</h2>
+    <button class="cart__close" type="button" data-cart-close aria-label="Fermer le panier">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+  </header>
+
+  <div class="cart__items" data-cart-items></div>
+
+  <p class="cart__empty" data-cart-empty>
+    Votre panier est vide.<br /><span>Découvrez nos trois soins essentiels.</span>
+  </p>
+
+  <footer class="cart__foot" data-cart-foot hidden>
+    <div class="cart__total">
+      <span>Sous-total</span>
+      <span data-cart-total>0 €</span>
+    </div>
+    <a href="/checkout" class="btn btn--primary cart__checkout">Passer à la caisse</a>
+    <p class="cart__note">Livraison offerte · Paiement 100&nbsp;% sécurisé</p>
+  </footer>
+</aside>
+
+<style>
+  .cart-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: rgba(27, 34, 32, 0.42);
+    opacity: 0;
+    transition: opacity 0.35s var(--ease);
+  }
+  .cart-backdrop.is-open {
+    opacity: 1;
+  }
+
+  .cart {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    width: min(420px, 92vw);
+    height: 100dvh;
+    background: var(--cream);
+    box-shadow: -20px 0 50px rgba(27, 34, 32, 0.16);
+    transform: translateX(100%);
+    transition: transform 0.42s var(--ease);
+  }
+  .cart.is-open {
+    transform: translateX(0);
+  }
+
+  .cart__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 26px 18px;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart__head h2 {
+    font-size: 1.6rem;
+  }
+  .cart__close {
+    display: inline-flex;
+    padding: 6px;
+    background: none;
+    border: none;
+    color: var(--ink);
+    cursor: pointer;
+    border-radius: 8px;
+    transition: background 0.2s;
+  }
+  .cart__close:hover {
+    background: var(--cream-soft);
+  }
+
+  .cart__items {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 26px;
+  }
+
+  .cart__row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 14px;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .cart__row-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    color: var(--ink);
+  }
+  .cart__row-price {
+    font-size: 0.95rem;
+    color: var(--sage-deep);
+    text-align: right;
+  }
+  .cart__qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 2px;
+  }
+  .cart__qty button {
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    color: var(--ink);
+    line-height: 1;
+    transition: background 0.2s;
+  }
+  .cart__qty button:hover {
+    background: var(--cream-soft);
+  }
+  .cart__qty span {
+    min-width: 22px;
+    text-align: center;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .cart__remove {
+    justify-self: start;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 0.8rem;
+    color: var(--ink-soft);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .cart__remove:hover {
+    color: var(--ink);
+  }
+
+  .cart__empty {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 40px;
+    text-align: center;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+  }
+  .cart__empty span {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+  }
+
+  .cart__foot {
+    padding: 22px 26px calc(24px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: var(--white);
+  }
+  .cart__total {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+  }
+  .cart__total span:first-child {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-soft);
+  }
+  .cart__checkout {
+    width: 100%;
+    justify-content: center;
+  }
+  .cart__note {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<script>
+  import { getCart, setQty, removeItem, cartCount, cartTotal, formatEuro } from "../scripts/cart";
+
+  const drawer = document.querySelector("[data-cart-drawer]");
+  const backdrop = document.querySelector("[data-cart-backdrop]");
+  const itemsEl = document.querySelector("[data-cart-items]");
+  const emptyEl = document.querySelector("[data-cart-empty]");
+  const footEl = document.querySelector("[data-cart-foot]");
+  const totalEl = document.querySelector("[data-cart-total]");
+
+  function openCart() {
+    if (!drawer || !backdrop) return;
+    backdrop.hidden = false;
+    // Laisse le temps au navigateur d'appliquer hidden=false avant la transition
+    requestAnimationFrame(() => {
+      backdrop.classList.add("is-open");
+      drawer.classList.add("is-open");
+    });
+    drawer.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeCart() {
+    if (!drawer || !backdrop) return;
+    backdrop.classList.remove("is-open");
+    drawer.classList.remove("is-open");
+    drawer.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+    window.setTimeout(() => (backdrop.hidden = true), 420);
+  }
+
+  function render() {
+    const items = getCart();
+
+    // Badges du compteur (nav) — sur toutes les pages
+    const count = cartCount();
+    document.querySelectorAll("[data-cart-count]").forEach((el) => {
+      el.textContent = String(count);
+      (el as HTMLElement).hidden = count === 0;
+    });
+
+    if (!itemsEl || !emptyEl || !footEl || !totalEl) return;
+
+    if (items.length === 0) {
+      itemsEl.innerHTML = "";
+      (emptyEl as HTMLElement).hidden = false;
+      footEl.hidden = true;
+      return;
+    }
+
+    (emptyEl as HTMLElement).hidden = true;
+    footEl.hidden = false;
+    totalEl.textContent = formatEuro(cartTotal());
+
+    itemsEl.innerHTML = items
+      .map(
+        (i) => `
+        <div class="cart__row">
+          <span class="cart__row-name">${i.name}</span>
+          <span class="cart__row-price">${formatEuro(i.price * i.qty)}</span>
+          <div class="cart__qty">
+            <button type="button" data-dec="${i.id}" aria-label="Retirer un">−</button>
+            <span>${i.qty}</span>
+            <button type="button" data-inc="${i.id}" aria-label="Ajouter un">+</button>
+          </div>
+          <button type="button" class="cart__remove" data-remove="${i.id}">Retirer</button>
+        </div>`
+      )
+      .join("");
+  }
+
+  // Délégation globale : ajout produit + ouverture panier
+  document.addEventListener("click", (e) => {
+    const t = e.target as HTMLElement;
+
+    const add = t.closest<HTMLElement>("[data-add]");
+    if (add) {
+      import("../scripts/cart").then(({ addItem }) => {
+        addItem({
+          id: add.dataset.id || add.dataset.name || "item",
+          name: add.dataset.name || "Soin Lueur",
+          price: Number(add.dataset.price || 0),
+        });
+        openCart();
+      });
+      return;
+    }
+
+    if (t.closest("[data-cart-open]")) {
+      openCart();
+      return;
+    }
+    if (t.closest("[data-cart-close]") || t === backdrop) {
+      closeCart();
+      return;
+    }
+
+    const dec = t.closest<HTMLElement>("[data-dec]");
+    if (dec) {
+      const items = getCart();
+      const it = items.find((i) => i.id === dec.dataset.dec);
+      if (it) setQty(it.id, it.qty - 1);
+      return;
+    }
+    const inc = t.closest<HTMLElement>("[data-inc]");
+    if (inc) {
+      const items = getCart();
+      const it = items.find((i) => i.id === inc.dataset.inc);
+      if (it) setQty(it.id, it.qty + 1);
+      return;
+    }
+    const rem = t.closest<HTMLElement>("[data-remove]");
+    if (rem) {
+      removeItem(rem.dataset.remove || "");
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCart();
+  });
+
+  window.addEventListener("lueur:cart", render);
+  render();
+</script>
